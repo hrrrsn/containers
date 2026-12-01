@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi9/ubi:9.9-1796086884@sha256:d23de56b875028e6e557a45a635792feecae22f74fe7794dba41198cae0cc16b
+FROM registry.access.redhat.com/ubi9/ubi:9.9-1796114847@sha256:3fe9cb1e41ae96bc810fd250c173acc5ec8e4fca154f9888c8d5f33b37d80bb4
 
 LABEL org.opencontainers.image.source=https://github.com/hrrrsn/containers
 LABEL org.opencontainers.image.description="Red Hat Universal Base Image with Nginx and PHP"
