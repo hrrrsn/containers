@@ -1,4 +1,4 @@
-FROM quay.io/fedora/fedora:45@sha256:fbe1575f6e7554c556c99aa0e5c3e6d587944b7d99e6d1cb82f4ad939f312e9f
+FROM quay.io/fedora/fedora:46@sha256:7b567d5ce86445b47e894ca43a66c7791bd8188722d8f38f0adccfe5cbe7716f
 
 # Toolbox container
 RUN yum -y install wireguard-tools avahi avahi-tools && \
