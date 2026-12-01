@@ -1,4 +1,4 @@
-FROM registry-cdn.hpg.nz/redhat/ubi10/podman:10.3-1795235072@sha256:ab45a77a52d63d3ed07868c267c459da92bdedf730bd65fe61841d48562d960e
+FROM registry-cdn.hpg.nz/redhat/ubi10/podman:10.3-1796133861@sha256:8105b3fb4b00b990e48a31012a0cab71eb584151176ed6a8faa2cede9e08eb1c
 
 COPY start.sh start.sh
 
