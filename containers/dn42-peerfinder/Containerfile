@@ -1,0 +1,9 @@
+FROM docker.io/library/python:3.15.1-alpine
+
+RUN apk add --no-cache iputils-ping
+
+RUN wget -O /usr/local/bin/peerfinder-agent.py https://peerfinder.dn42.dev/agent/peerfinder-agent.py && chmod +x /usr/local/bin/peerfinder-agent.py
+
+EXPOSE 9000
+
+ENTRYPOINT ["python", "/usr/local/bin/peerfinder-agent.py"]

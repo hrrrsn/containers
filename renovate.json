@@ -15,6 +15,13 @@
       "separateMultipleMajor": true
     },
     {
+      "matchDatasources": ["docker"],
+      "matchManagers": ["dockerfile"],
+      "matchFileNames": ["containers/dn42-peerfinder/Containerfile"],
+      "matchDepNames": ["docker.io/library/python", "library/python", "python"],
+      "automerge": true
+    },
+    {
       "matchDepNames": ["registry.access.redhat.com/ubi9/ubi"],
       "automerge": true
     },
