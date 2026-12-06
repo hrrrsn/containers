@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi10/ubi-minimal:10.3-1796161733@sha256:aebb7daff686a9f738ef94f0727a933de3280ecece334b0c235bbeffe8824332
+FROM registry.access.redhat.com/ubi10/ubi-minimal:10.2-1794227009@sha256:f0c7b9ae9914fcf183e7c36fc46864903c2d2caf3af327421913ae54b3d29e94
 
 USER root
 
@@ -37,6 +37,21 @@ RUN microdnf -y install \
 RUN sed -ri \
     -e 's!^listen = .*!listen = 0.0.0.0:9000!' \
     -e 's!^;?clear_env = .*!clear_env = no!' \
+    /etc/php-fpm.d/www.conf
+
+# Size the pool for a container rather than a dedicated server. RHEL's
+# defaults (dynamic, max_children 50, max_spare_servers 35, workers never
+# recycled) let a burst of requests leave up to 35 idle workers per pod
+# holding ~35Mi each indefinitely. Recycling after 500 requests also
+# stops the slow per-worker growth. Peak per pod: 12 workers x memory_limit
+# (128M) + opcache; mount a www.conf over this for a busier site.
+RUN sed -ri \
+    -e 's!^;?pm = .*!pm = dynamic!' \
+    -e 's!^;?pm.max_children = .*!pm.max_children = 12!' \
+    -e 's!^;?pm.start_servers = .*!pm.start_servers = 3!' \
+    -e 's!^;?pm.min_spare_servers = .*!pm.min_spare_servers = 2!' \
+    -e 's!^;?pm.max_spare_servers = .*!pm.max_spare_servers = 4!' \
+    -e 's!^;?pm.max_requests = .*!pm.max_requests = 500!' \
     /etc/php-fpm.d/www.conf
 
 # Container-friendly logging
