@@ -1,7 +1,5 @@
 FROM registry-cdn.hpg.nz/redhat/ubi10/podman:10.3-1796912658@sha256:3079fcf57eeb8d1d5917c93a66f55252da409a0165ebbe16b0b3309eee05b0ff
 
-COPY start.sh start.sh
-
 RUN yum install -y wget jq rsync git make nodejs procps-ng && \
 
     ARCH=$(uname -m) && \
@@ -21,10 +19,10 @@ RUN yum install -y wget jq rsync git make nodejs procps-ng && \
     /home/podman/actions-runner/bin/installdependencies.sh && \
 
     yum clean all -y && \
-    chmod +x /start.sh && \
 
     for dir in /home/podman/actions-runner; do \
         chown -R podman:podman $dir; \
     done
 
-ENTRYPOINT ["./start.sh"]
+COPY --chmod=755 start.sh /usr/local/bin/start-runner
+ENTRYPOINT ["/usr/local/bin/start-runner"]
