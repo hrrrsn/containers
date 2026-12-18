@@ -1,4 +1,4 @@
-FROM registry-cdn.hpg.nz/redhat/ubi10/podman:10.3-1797339617@sha256:c558616dedc1d2b9e3ca43dc74f26287265596cd23f465a91324e467b8ece667
+FROM registry-cdn.hpg.nz/redhat/ubi10/podman:10.3-1797542809@sha256:b73f7c594eca988bd3f4a655baf4b5fcf5a6897eac12f82672757ebcec0a989b
 
 RUN yum install -y wget jq rsync git make nodejs procps-ng && \
 
