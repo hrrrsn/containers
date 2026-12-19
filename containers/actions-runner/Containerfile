@@ -1,6 +1,10 @@
 FROM registry-cdn.hpg.nz/redhat/ubi10/podman:10.3-1797542809@sha256:b73f7c594eca988bd3f4a655baf4b5fcf5a6897eac12f82672757ebcec0a989b
 
-RUN yum install -y wget jq rsync git make nodejs procps-ng && \
+# Node 26, as the lab apps run in production (RHEL's default nodejs is 22). The versioned package
+# only installs node-26 and npm-26, so link the usual names.
+RUN yum install -y wget jq rsync git make nodejs26 nodejs26-npm procps-ng && \
+    for bin in node npm npx; do [ -e /usr/bin/$bin-26 ] && ln -sf $bin-26 /usr/bin/$bin; done && \
+    node --version && npm --version && \
 
     ARCH=$(uname -m) && \
     echo -e "[almalinux-crb]\nname=AlmaLinux 10 CRB\nbaseurl=https://repo.almalinux.org/almalinux/10/CRB/${ARCH}/os/\nenabled=0\ngpgcheck=0" > /etc/yum.repos.d/almalinux-crb.repo && \
