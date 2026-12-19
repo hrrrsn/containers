@@ -11,13 +11,15 @@ RUN yum install -y wget jq rsync git make nodejs26 nodejs26-npm procps-ng && \
     yum install -y --enablerepo=almalinux-crb lttng-ust && \
     rm -f /etc/yum.repos.d/almalinux-crb.repo && \
 
-    curl https://api.github.com/repos/actions/runner/releases/latest | jq -r '.tag_name' | sed 's/v//' > /etc/runner-version && \
+    # The release redirect avoids api.github.com, which rate-limits shared CI IPs and returned no tag.
+    curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/actions/runner/releases/latest | sed 's|.*/tag/v||' > /etc/runner-version && \
+    grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' /etc/runner-version && \
     RUNNER_VERSION=$(cat /etc/runner-version) && \
     RUNNER_ARCH=$([ "$ARCH" = "aarch64" ] && echo "arm64" || echo "x64") && \
 
     mkdir -p /home/podman/actions-runner && \
     cd /home/podman/actions-runner && \
-    curl -O -L https://github.com/actions/runner/releases/download/v${RUNNER_VERSION}/actions-runner-linux-${RUNNER_ARCH}-${RUNNER_VERSION}.tar.gz && \
+    curl -fsSL -O https://github.com/actions/runner/releases/download/v${RUNNER_VERSION}/actions-runner-linux-${RUNNER_ARCH}-${RUNNER_VERSION}.tar.gz && \
     tar xzf ./actions-runner-linux-${RUNNER_ARCH}-${RUNNER_VERSION}.tar.gz && \
     rm -f ./actions-runner-linux-${RUNNER_ARCH}-${RUNNER_VERSION}.tar.gz && \
     /home/podman/actions-runner/bin/installdependencies.sh && \
