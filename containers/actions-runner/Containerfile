@@ -1,7 +1,5 @@
 FROM registry-cdn.hpg.nz/redhat/ubi10/podman:10.3-1797542809@sha256:b73f7c594eca988bd3f4a655baf4b5fcf5a6897eac12f82672757ebcec0a989b
 
-# Node 26, as the lab apps run in production (RHEL's default nodejs is 22). The versioned package
-# only installs node-26 and npm-26, so link the usual names.
 RUN yum install -y wget jq rsync git make nodejs26 nodejs26-npm procps-ng && \
     for bin in node npm npx; do [ -e /usr/bin/$bin-26 ] && ln -sf $bin-26 /usr/bin/$bin; done && \
     node --version && npm --version && \
@@ -28,7 +26,10 @@ RUN yum install -y wget jq rsync git make nodejs26 nodejs26-npm procps-ng && \
 
     for dir in /home/podman/actions-runner; do \
         chown -R podman:podman $dir; \
-    done
+    done && \
+
+    echo podman:10000:65536 > /etc/subuid && \
+    echo podman:10000:65536 > /etc/subgid
 
 COPY --chmod=755 start.sh /usr/local/bin/start-runner
 ENTRYPOINT ["/usr/local/bin/start-runner"]
