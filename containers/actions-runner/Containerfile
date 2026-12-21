@@ -1,4 +1,4 @@
-FROM registry-cdn.hpg.nz/redhat/ubi10/podman:10.3-1797843231@sha256:9548f9b3119a5c62268d8c6471f086b409e42ae7f1b5147ba4faaf97ce912a56
+FROM registry-cdn.hpg.nz/redhat/ubi10/podman:10.3-1797871873@sha256:4a7ae1fd25e2d2b8636a2f9f99be323f95d163497d1bfd14a4b70b9affcc7726
 
 RUN yum install -y wget jq rsync git make nodejs26 nodejs26-npm procps-ng && \
     for bin in node npm npx; do [ -e /usr/bin/$bin-26 ] && ln -sf $bin-26 /usr/bin/$bin; done && \
