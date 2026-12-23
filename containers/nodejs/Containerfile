@@ -1,4 +1,4 @@
-FROM quay.io/fedora/fedora:45@sha256:278bbb8021a5529d295f10999b12253c788bd9c51552637ce1e66386a9669ca0
+FROM quay.io/fedora/fedora:46@sha256:fad3e363820fb82a848cd1e7daa2fdf2ebc40c6822c9631a66851ce94fb9425b
 
 LABEL org.opencontainers.image.source=https://github.com/hrrrsn/containers
 LABEL org.opencontainers.image.description="Fedora image with Node.js and Git"
